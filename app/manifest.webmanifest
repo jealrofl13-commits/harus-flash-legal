@@ -1,0 +1,24 @@
+{
+  "name": "HARUS FLASH",
+  "short_name": "HARUS FLASH",
+  "description": "Flashcards con repetición espaciada para preparar el ENARM.",
+  "lang": "es-MX",
+  "start_url": "/harus-flash-legal/app/",
+  "scope": "/harus-flash-legal/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#040A1C",
+  "theme_color": "#040A1C",
+  "icons": [
+    {
+      "src": "/harus-flash-legal/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/harus-flash-legal/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
