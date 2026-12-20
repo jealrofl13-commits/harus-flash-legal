@@ -8,11 +8,13 @@
  * 2. Funciona sin conexión: guarda en caché todos los archivos de la app al instalarse (precarga) y, sin red, abre
  *    la app desde la caché. Las tarjetas y el progreso no viven aquí: están en la base SQLite del navegador (OPFS).
  *
- * pwa.mjs sustituye __VERSION__, __BASE__ y __PRECACHE__ al construir.
+ * pwa.mjs sustituye __VERSION__, __BASE__, __PRECACHE__ y __CORE__ al construir.
  */
-const VERSION = "c06c184540e6c569";
+const VERSION = "6beae1bec3d98ec0";
 const BASE = "/harus-flash-legal/app/";
-const PRECACHE = ["_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","_expo/static/js/web/+not-found-c5ffa0819976dc87caf470802aa30e73.js","_expo/static/js/web/[category]-823e28a9962e46c463f79903c6d88eb6.js","_expo/static/js/web/[id]-2b31339f5364de949f0fb75d563e7198.js","_expo/static/js/web/[id]-562bfc4909fb9b7a4175614ea4148b12.js","_expo/static/js/web/[id]-5644a99c57072e7a733285f274e31fa8.js","_expo/static/js/web/[id]-574eed24b52bd6d95197642064cdf2c9.js","_expo/static/js/web/[id]-5c229ec1cad6f422b2042686e79167c4.js","_expo/static/js/web/[id]-9713f931dea327cda6ec139ec3f5bb0f.js","_expo/static/js/web/[id]-ac875bf38883c5ae4a6359cade1a338f.js","_expo/static/js/web/[id]-acc5da2cdc2bdbfe9c16375632efe6b7.js","_expo/static/js/web/[type]-456aba3dddfad5c95855275cf5ed5cb1.js","_expo/static/js/web/__common-de260f8b282b6ba8e035cbfd7dfedf9a.js","_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","_expo/static/js/web/_layout-23f8e01ea6817187799afbab2ba9f7a3.js","_expo/static/js/web/_layout-2c84633dd7084a1a494f1063e4ffa996.js","_expo/static/js/web/account-a68fbff82ed382db4237f30699eeabf3.js","_expo/static/js/web/admin-718e58afa3fc04ba3e5f4860007b16fe.js","_expo/static/js/web/analyze-a4bebf46752d0c2724a575bceffc298e.js","_expo/static/js/web/appearance-cfd4c2345f74781d2a8bed69adc2aabe.js","_expo/static/js/web/avatar-890dccb2d56165b3f1fb044033b252ec.js","_expo/static/js/web/compartir-71b40a9fc52a8a75d5726dfc30145c10.js","_expo/static/js/web/create-da2d55d6329919d6f159de359eb64a7f.js","_expo/static/js/web/edit-b1ce44cb583fdf2d4ca89e18361f320d.js","_expo/static/js/web/entry-ceed9ed8fedb470790d7763bbced63f6.js","_expo/static/js/web/exam-812f8db9dbe9beeefdedbeabb440934b.js","_expo/static/js/web/exam-874c8f9991cb5ff17669fa0c36d841c2.js","_expo/static/js/web/index-5b595ed2a43db21632f5f2b6995c61a0.js","_expo/static/js/web/index-84656e431aa1a7a837facaf6d8d25212.js","_expo/static/js/web/index-9a723fb51a00980972a254719b60b43d.js","_expo/static/js/web/index-ac95936f20c554bfafb39d3380792c70.js","_expo/static/js/web/index-e7926bcb01753c684f3d5dc2f6f22d4f.js","_expo/static/js/web/index-efc642b43d4e38822fb938cd3873dafe.js","_expo/static/js/web/library-a6532b6d9e6826e84c25ed1ae9cb917f.js","_expo/static/js/web/new-d4d1a7302c7db79701e4b19ecd379f7a.js","_expo/static/js/web/privacy-d2f02ae3f34fb1c0de134e1adb532721.js","_expo/static/js/web/profile-e87f3faabb7749c5b78b9816d3fa3e66.js","_expo/static/js/web/reset-password-e4e2f11aa61f54605cdb4b603d0296fc.js","_expo/static/js/web/review-widget-312c38215251d97a544a8cf2f074a176.js","_expo/static/js/web/review-widget-compact-ad2b992657b68e4067d7f76bf0f1c6b2.js","_expo/static/js/web/review-widget-large-ab346068b6d809d8c392ef5cd1e676fc.js","_expo/static/js/web/session-e485b24ed7338a22c8040f96e5e3ed97.js","_expo/static/js/web/study-e8f06ad8e3f52f67059618e715c800a3.js","_expo/static/js/web/subjects-5bfa696bea838a65723a7042d011fa71.js","_expo/static/js/web/topic-0736e6c0acc479504077309e34bbbc5a.js","_expo/static/js/web/widget-images-b1ba3319737f6600cbef65e58d54f4a0.js","_expo/static/js/web/worker-c27503e874e2140b936001327775325d.js","assets/assets/avatar/doctor.688108255d3209f5cc1edc2107a7bd01.png","assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/MaterialCommunityIcons.6e435534bd35da5fef04168860a9b8fa.ttf","assets/node_modules/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png","assets/node_modules/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png","assets/node_modules/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png","assets/node_modules/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png","assets/node_modules/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png","assets/node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png","assets/node_modules/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png","assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png","assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png","assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png","assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png","assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png","assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png","assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png","assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png","assets/node_modules/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png","assets/node_modules/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png","assets/node_modules/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png","assets/node_modules/expo-sqlite/web/wa-sqlite/wa-sqlite.5e61fe84c4a4f49e0b1a33661b45c791.wasm","compartir/index.html","favicon.ico","groups/index.html","icon-180.png","icon-192.png","icon-512.png","index.html","manifest.webmanifest","metadata.json","reset-password/index.html"];
+const PRECACHE = ["_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","_expo/static/js/web/+not-found-c5ffa0819976dc87caf470802aa30e73.js","_expo/static/js/web/[category]-333fec04c64292a6f36120f56cff87f5.js","_expo/static/js/web/[id]-1cc7690ef346d2b8d7260924e364fd07.js","_expo/static/js/web/[id]-211d50686a48871bfd2046c46309524c.js","_expo/static/js/web/[id]-28f08bd6618d8bef38e6a54694e9f3cc.js","_expo/static/js/web/[id]-2de66dbae12296f6513e13dd2f9ddf06.js","_expo/static/js/web/[id]-3884607dc97cf10ff754d8ae7e90f25f.js","_expo/static/js/web/[id]-44e654925d064c9efa8fdce49c6e05be.js","_expo/static/js/web/[id]-56a88569150146df01f980cb00b64e09.js","_expo/static/js/web/[id]-6dfaad13a938f095a6f10f27c822be78.js","_expo/static/js/web/[type]-a86f41ab30a4eec5e9b63475fc6df646.js","_expo/static/js/web/__common-6c40169bde2c7da82a448f6957230606.js","_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","_expo/static/js/web/_layout-2c84633dd7084a1a494f1063e4ffa996.js","_expo/static/js/web/_layout-76f776fdf790bf94b7c2f62a8f21bb2a.js","_expo/static/js/web/account-fa964a2bd4d71a4f308dbd82b2d809b1.js","_expo/static/js/web/admin-8fa6375eb5fa58de13c6b28fd8f87e33.js","_expo/static/js/web/analyze-316589445800309ab85336106dee5226.js","_expo/static/js/web/appearance-acdc3ebbb44b5d4e2dd59ea6fa2aa947.js","_expo/static/js/web/avatar-dde174ca57ef35dbbbb80848aa4260a3.js","_expo/static/js/web/compartir-b35a94b1915017a8a79545914c427980.js","_expo/static/js/web/create-da2d55d6329919d6f159de359eb64a7f.js","_expo/static/js/web/edit-05470cc8870abdc5e149b4a3f57641a2.js","_expo/static/js/web/entry-aa6ba591ffdcfcadad81b864c88b7d8d.js","_expo/static/js/web/exam-4b13c86c02cd14e5964f987b1269714d.js","_expo/static/js/web/exam-e9c937e82d99ef53a24850cf4c9df907.js","_expo/static/js/web/index-0521965c4ee1d8013b956975eabd87d5.js","_expo/static/js/web/index-124e636e8c468489a839f27b30db4a92.js","_expo/static/js/web/index-2f06c02e3b140401ce8918a6bde13ed6.js","_expo/static/js/web/index-691c841eff11314f249fe02727f53f27.js","_expo/static/js/web/index-c1654baf13af1031b1d351cf56ab495f.js","_expo/static/js/web/index-ed84dc696a3391b8a4627ad8a8f56622.js","_expo/static/js/web/library-b262e574b03fd42556fd153540340f3e.js","_expo/static/js/web/new-bae0df888c2391892bc47ef437d48581.js","_expo/static/js/web/privacy-bc044e092f706e4d73e0f4e38e421d06.js","_expo/static/js/web/profile-c4f8569fd81ba80183cf8b8eee70a787.js","_expo/static/js/web/reset-password-cc1d848af2728a1ef56b6ab13dac3e5b.js","_expo/static/js/web/review-widget-ad2b992657b68e4067d7f76bf0f1c6b2.js","_expo/static/js/web/review-widget-compact-ab346068b6d809d8c392ef5cd1e676fc.js","_expo/static/js/web/review-widget-large-b6f2def1f411be98433fa94c70cd577f.js","_expo/static/js/web/session-e3132dfb90977a75ee24ea921d2c1a86.js","_expo/static/js/web/study-e9cb9febfc97afc832a4bd7800616800.js","_expo/static/js/web/subjects-42c08fafe110b8596c339dbc99a6c7bb.js","_expo/static/js/web/topic-13990b360314a2ccb799ca25d31d459f.js","_expo/static/js/web/widget-images-aacf43a9d697167120d2921f9f6187a7.js","_expo/static/js/web/worker-c1abed749e4a43b6b06f51949b9ea53b.js","assets/assets/avatar/doctor.688108255d3209f5cc1edc2107a7bd01.png","assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/MaterialCommunityIcons.6e435534bd35da5fef04168860a9b8fa.ttf","assets/node_modules/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png","assets/node_modules/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png","assets/node_modules/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png","assets/node_modules/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png","assets/node_modules/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png","assets/node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png","assets/node_modules/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png","assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png","assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png","assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png","assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png","assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png","assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png","assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png","assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png","assets/node_modules/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png","assets/node_modules/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png","assets/node_modules/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png","assets/node_modules/expo-sqlite/web/wa-sqlite/wa-sqlite.5e61fe84c4a4f49e0b1a33661b45c791.wasm","compartir/index.html","favicon.ico","groups/index.html","icon-180.png","icon-192.png","icon-512.png","index.html","manifest.webmanifest","metadata.json","reset-password/index.html"];
+/** Subconjunto indispensable para abrir la app. */
+const CORE = ["_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css","_expo/static/js/web/__common-6c40169bde2c7da82a448f6957230606.js","_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","_expo/static/js/web/entry-aa6ba591ffdcfcadad81b864c88b7d8d.js","assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/MaterialCommunityIcons.6e435534bd35da5fef04168860a9b8fa.ttf","assets/node_modules/expo-sqlite/web/wa-sqlite/wa-sqlite.5e61fe84c4a4f49e0b1a33661b45c791.wasm","favicon.ico","icon-180.png","index.html","manifest.webmanifest"];
 const CACHE_PREFIX = 'harus-flash-app-';
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
 /** Sin respuesta de la red en este tiempo, una navegación se sirve desde la caché. */
@@ -21,23 +23,54 @@ const NAVIGATION_TIMEOUT_MS = 4000;
 let coepCredentialless = false;
 
 if (typeof window === 'undefined') {
+  /** URL absoluta de un archivo de la precarga. */
+  const urlOf = (path) => `${BASE}${path}`;
+
+  /**
+   * Guarda en la caché de esta versión los archivos que falten. Reanudable: lo ya guardado (en un intento
+   * interrumpido, p. ej. si iOS cerró la app a mitad) no se vuelve a descargar, y los archivos con la misma huella
+   * se copian de la versión anterior en lugar de bajarlos otra vez. Devuelve las rutas que no se pudieron guardar.
+   */
+  const fill = async (paths) => {
+    const cache = await caches.open(CACHE);
+    const queue = [...paths];
+    const failed = [];
+    const worker = async () => {
+      for (let path = queue.shift(); path !== undefined; path = queue.shift()) {
+        const url = urlOf(path);
+        try {
+          if (await cache.match(url)) continue;
+          // index.html cambia en cada versión: siempre de la red. Los demás llevan huella en el nombre.
+          const previous = path === 'index.html' ? undefined : await caches.match(url);
+          const response = previous ?? (await fetch(url, { cache: 'reload' }));
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          await cache.put(url, response.clone());
+          if (path === 'index.html') await cache.put(BASE, response);
+        } catch {
+          failed.push(path);
+        }
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    return failed;
+  };
+
+  const status = async () => {
+    const cache = await caches.open(CACHE);
+    let cached = 0;
+    for (const path of PRECACHE) if (await cache.match(urlOf(path))) cached++;
+    return { version: VERSION, total: PRECACHE.length, cached, ready: cached === PRECACHE.length };
+  };
+
   self.addEventListener('install', (event) => {
     event.waitUntil(
       (async () => {
-        const cache = await caches.open(CACHE);
-        const results = await Promise.allSettled(
-          PRECACHE.map(async (path) => {
-            const url = `${BASE}${path}`;
-            const response = await fetch(url, { cache: 'reload' });
-            if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-            await cache.put(url, response);
-            if (path === 'index.html') await cache.put(BASE, (await cache.match(url)).clone());
-          }),
-        );
-        // Sin el documento principal la app no podría abrir sin red: la instalación se reintenta más tarde.
-        if (!(await cache.match(`${BASE}index.html`))) throw new Error('No se pudo guardar index.html');
-        const failed = results.filter((r) => r.status === 'rejected');
-        if (failed.length) console.warn(`HARUS FLASH: ${failed.length} archivos no se guardaron sin conexión`);
+        // Lo indispensable para abrir la app (documento, código principal, base de datos, fuentes, estilos) debe
+        // quedar completo antes de activar esta versión; si no, sigue la anterior y se reintenta en la próxima
+        // apertura con internet, continuando donde se quedó.
+        const failedCore = await fill(CORE);
+        if (failedCore.length) throw new Error(`Faltan archivos indispensables: ${failedCore.join(', ')}`);
+        await fill(PRECACHE);
         await self.skipWaiting();
       })(),
     );
@@ -65,6 +98,19 @@ if (typeof window === 'undefined') {
         .then((clients) => clients.forEach((client) => client.navigate(client.url)));
     } else if (ev.data.type === 'coepCredentialless') {
       coepCredentialless = ev.data.value;
+    } else if (ev.data.type === 'offline-status') {
+      // La app pregunta si ya puede abrirse sin conexión; si falta algo y hay red, lo completa.
+      const port = ev.ports && ev.ports[0];
+      ev.waitUntil(
+        (async () => {
+          let result = await status();
+          if (!result.ready && ev.data.complete) {
+            await fill(PRECACHE);
+            result = await status();
+          }
+          if (port) port.postMessage(result);
+        })(),
+      );
     }
   });
 
